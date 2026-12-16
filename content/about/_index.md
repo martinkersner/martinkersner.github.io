@@ -10,7 +10,7 @@ title: "About"
 </p>
 
 <p>
-  Since 2022, I have focused on crypto infrastructure at Bisonai. I spearheaded <a href="https://orakl.network" target="_blank" rel="noopener">Orakl Network</a>, the official blockchain oracle for the Kaia blockchain, and <a href="https://datamaxiplus.com" target="_blank" rel="noopener">DataMaxi+</a>, which processes massive datasets from over 20 exchanges to provide real-time insights across all trading pairs.
+  Since 2022, I have focused on crypto infrastructure at Bisonai. I spearheaded <a href="https://orakl.network" target="_blank" rel="noopener">Orakl Network</a>, the official blockchain oracle for the Kaia blockchain, and <a href="https://datamaxiplus.com" target="_blank" rel="noopener">DataMaxi+</a>, which processes massive datasets from over 20 exchanges to provide real-time insights across all trading pairs. I also operate <a href="https://kaiascan.io" target="_blank" rel="noopener">KaiaScan</a>, the official block explorer for Kaia.
 </p>
 
 <p>
