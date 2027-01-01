@@ -1,4 +1,5 @@
 - group: Crypto infrastructure at Bisonai (2022–present)
+  id: bisonai
   items:
     - name: DataMaxi+
       url: https://datamaxiplus.com
@@ -11,6 +12,7 @@
       text: Official [open-source](https://github.com/Bisonai/orakl) blockchain oracle for [Kaia](https://www.kaia.io). Independent operators publish FX, crypto and equity prices onchain.
 
 - group: Machine learning at Hyperconnect (2017–2021)
+  id: hyperconnect
   items:
     - name: On-device inference
       text: Built an inference engine for low-bit neural networks on mobile, and optimized 8-bit TensorFlow Lite models for real-time segmentation in Azar.
@@ -23,7 +25,11 @@
       text: 2nd place with the Hyperconnect team, at CVPR 2018.
 
 - group: Open source
+  id: open-source
   items:
+    - name: orakl
+      url: https://github.com/Bisonai/orakl
+      text: Oracle nodes, data feed API and smart contracts behind Orakl Network, in Go and Solidity.
     - name: gh-zen
       url: https://github.com/martinkersner/gh-zen
       text: Minimalistic terminal UI for GitHub, built for working alongside coding agents.

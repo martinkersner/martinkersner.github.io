@@ -12,9 +12,9 @@
       </div>
     </div>
 
-    <h2 id="projects">Projects</h2>
+    <h2 id="projects"><a class="title-link" href="#projects">Projects</a></h2>
     {{ range hugo.Data.projects }}
-      <h3>{{ .group }}</h3>
+      <h3 id="{{ .id }}"><a class="title-link" href="#{{ .id }}">{{ .group }}</a></h3>
       <ul>
         {{ range .items }}
           <li>{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}<strong>{{ .name }}</strong>{{ end }}: {{ .text | markdownify | replaceRE `<a href="http` `<a target="_blank" rel="noopener" href="http` | safeHTML }}</li>
@@ -22,17 +22,18 @@
       </ul>
     {{ end }}
 
-    <h2 id="research">Research</h2>
+    <h2 id="research"><a class="title-link" href="#research">Research</a></h2>
     {{ $papers := slice }}
     {{ $whitepapers := slice }}
     {{ range hugo.Data.papers }}
       {{ if hasPrefix .arxiv "/" }}{{ $whitepapers = $whitepapers | append . }}{{ else }}{{ $papers = $papers | append . }}{{ end }}
     {{ end }}
     {{ range slice (dict "title" "Papers" "items" $papers) (dict "title" "Whitepapers" "items" $whitepapers) }}
-      <h3>{{ .title }}</h3>
+      <h3 id="{{ .title | urlize }}"><a class="title-link" href="#{{ .title | urlize }}">{{ .title }}</a></h3>
       {{ range $paper := .items }}
-        <div class="home-paper">
-          {{ with $paper.image }}<a class="paper-thumb" href="{{ $paper.arxiv }}" target="_blank" rel="noopener" tabindex="-1"><img src="{{ . | relURL }}" alt="" loading="lazy"></a>{{ end }}
+        {{ $id := path.BaseName $paper.image }}
+        <div class="home-paper" id="{{ $id }}">
+          {{ with $paper.image }}<a class="paper-thumb" href="{{ $paper.arxiv }}" target="_blank" rel="noopener" tabindex="-1">{{ with imageConfig (printf "static/%s" .) }}<img src="{{ $paper.image | relURL }}" alt="" width="{{ .Width }}" height="{{ .Height }}" loading="lazy">{{ end }}</a>{{ end }}
           <div>
             <a class="paper-title" href="{{ $paper.arxiv }}" target="_blank" rel="noopener">{{ $paper.title }}</a>
             <div class="paper-authors">{{ $paper.authors | safeHTML }}</div>
@@ -52,17 +53,18 @@
       {{ end }}
     {{ end }}
 
-    <h3>Patents</h3>
+    <h3 id="patents"><a class="title-link" href="#patents">Patents</a></h3>
     <p>Inventor on 11 granted patents in the US, Japan and Korea, including:</p>
     {{ range hugo.Data.patents }}
-      <div class="home-patent">
+      {{ $id := .number | replaceRE `\(.*|[ ,]` `` | lower }}
+      <div class="home-patent" id="{{ $id }}">
         <a class="paper-title" href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>
         <div class="paper-authors">{{ .inventors | safeHTML }}</div>
         <div class="paper-venue"><em>Granted {{ .granted }}</em> · {{ .number }}</div>
       </div>
     {{ end }}
 
-    <h2 id="blog">Blog</h2>
+    <h2 id="blog"><a class="title-link" href="#blog">Blog</a></h2>
     <ul class="home-posts">
       {{ range (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
         <li>
