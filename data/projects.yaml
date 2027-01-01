@@ -10,7 +10,7 @@
       url: https://kaiascan.io
       text: Official block explorer for Kaia.
 
-- group: Machine learning at Hyperconnect
+- group: Machine learning at Hyperconnect (2017–2021)
   items:
     - name: On-device inference
       text: Built an inference engine for low-bit neural networks on mobile, and optimized 8-bit TensorFlow Lite models for real-time segmentation in Azar.
