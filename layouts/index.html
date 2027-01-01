@@ -1,25 +1,57 @@
 {{ define "main" }}
-  <section id="main-content" class="container content-section">
-    <div class="row">
-      <div class="col-lg-12">
-        {{ $posts := (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
-        {{ range $posts.GroupByDate "2006 Jan" }}
-          <div>
-            {{ range .Pages }}
-              {{ $link := .RelPermalink }}
-              {{ $ext := "" }}
-              {{ with .Params.external_url }}{{ $link = . }}{{ $ext = "target=\"_blank\" rel=\"noopener\"" }}{{ end }}
-              <h3 class="post_title"><a href="{{ $link }}" {{ $ext | safeHTMLAttr }}>{{ .Title }}</a></h3>
-              <span class="post_date">{{ .Date.Format "January 2, 2006" }}</span>
-              {{ with .Params.authors }}<span class="post_name">{{ . | safeHTML }}</span>{{ end }}
-              <p>
-                {{ with .Params.summary }}{{ . | safeHTML }}{{ end }}
-                <br><a href="{{ $link }}" {{ $ext | safeHTMLAttr }}>Read more</a>
-              </p>
-            {{ end }}
-          </div>
-        {{ end }}
+  <section id="main-content" class="container content-section home">
+    <div class="home-intro">
+      {{ with .Params.photo }}<img class="home-photo" src="{{ . | relURL }}" alt="{{ $.Title }}" width="200" height="200">{{ end }}
+      <div>
+        <h1>{{ .Title }}</h1>
+        <span class="post_date">{{ .Params.role }}</span>
+        {{ .Content }}
+        <p class="home-links">
+          {{ range .Params.links }}<a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a>{{ end }}
+        </p>
       </div>
     </div>
+
+    <h2 id="projects">Projects</h2>
+    {{ range hugo.Data.projects }}
+      <h3>{{ .group }}</h3>
+      <ul>
+        {{ range .items }}
+          <li>{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}<strong>{{ .name }}</strong>{{ end }}: {{ .text }}</li>
+        {{ end }}
+      </ul>
+    {{ end }}
+
+    <h2 id="research">Research</h2>
+    {{ $papers := slice }}
+    {{ $whitepapers := slice }}
+    {{ range hugo.Data.papers }}
+      {{ if hasPrefix .arxiv "/" }}{{ $whitepapers = $whitepapers | append . }}{{ else }}{{ $papers = $papers | append . }}{{ end }}
+    {{ end }}
+    {{ range slice (dict "title" "Papers" "items" $papers) (dict "title" "Whitepapers" "items" $whitepapers) }}
+      <h3>{{ .title }}</h3>
+      {{ range .items }}
+        <div class="home-paper">
+          <a href="{{ .arxiv }}" target="_blank" rel="noopener">{{ .title }}</a>
+          <span class="post_name">{{ .conference | default ((time .date).Format "2006") }} · {{ .authors | safeHTML }}</span>
+          <p>{{ .takeaway }}</p>
+          <div class="paper-links">
+            {{ with .github }}<a href="{{ . }}" target="_blank" rel="noopener">Code</a>{{ end }}
+            {{ with .project_page }}<a href="{{ . }}" target="_blank" rel="noopener">Project page</a>{{ end }}
+            <details><summary>Abstract</summary><p>{{ .abstract | safeHTML }}</p></details>
+          </div>
+        </div>
+      {{ end }}
+    {{ end }}
+
+    <h2 id="blog">Blog</h2>
+    <ul class="home-posts">
+      {{ range (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
+        <li>
+          <span class="home-post-date">{{ .Date.Format "Jan 2006" }}</span>
+          <a href="{{ .Params.external_url | default .RelPermalink }}"{{ if .Params.external_url }} target="_blank" rel="noopener"{{ end }}>{{ .Title }}</a>
+        </li>
+      {{ end }}
+    </ul>
   </section>
 {{ end }}

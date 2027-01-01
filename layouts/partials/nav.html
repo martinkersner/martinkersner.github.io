@@ -1,6 +1,4 @@
 {{ $home := "/" | relURL }}
-{{ $research := "/research/" | relURL }}
-{{ $about := "/about/" | relURL }}
 <nav class="navbar navbar-custom navbar-fixed-top" role="navigation">
   <div class="container">
     <div class="navbar-header">
@@ -17,14 +15,14 @@
         <li class="hidden">
           <a href="#page-top"></a>
         </li>
-        <li class="{{ if or (eq .RelPermalink $home) (eq .Section "posts") }}active{{ end }}">
-          <a class="page-scroll" href="{{ $home }}">Blog</a>
+        <li>
+          <a class="page-scroll" href="{{ $home }}#projects">Projects</a>
         </li>
-        <li class="{{ if eq .RelPermalink $research }}active{{ end }}">
-          <a class="page-scroll" href="{{ $research }}">Research</a>
+        <li>
+          <a class="page-scroll" href="{{ $home }}#research">Research</a>
         </li>
-        <li class="{{ if eq .RelPermalink $about }}active{{ end }}">
-          <a class="page-scroll" href="{{ $about }}">About</a>
+        <li class="{{ if eq .Section "posts" }}active{{ end }}">
+          <a class="page-scroll" href="{{ $home }}#blog">Blog</a>
         </li>
       </ul>
     </div>
