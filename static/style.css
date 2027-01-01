@@ -43,8 +43,7 @@ mjx-container[display="true"] {
     border-radius: 50%;
 }
 
-.home-links a,
-.home .paper-links > a {
+.home-links a {
     margin-right: 1.2em;
 }
 
@@ -64,23 +63,56 @@ section#main-content.home h3 {
 }
 
 .home-paper {
-    margin-bottom: 1.4em;
+    display: flex;
+    gap: 1.4em;
+    align-items: flex-start;
+    margin-bottom: 1.8em;
+}
+
+.paper-thumb {
+    flex: none;
+    position: relative;
+    width: 220px;
+    height: 148px;
+    padding: 4px;
+    border: 1px solid #ddd;
+    background: #fff;
+    transform-origin: left center;
+    transition: transform .2s ease-in-out;
+}
+
+.paper-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+@media (hover: hover) and (min-width: 768px) {
+    .paper-thumb:hover {
+        z-index: 1;
+        transform: scale(1.6);
+        box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    }
+}
+
+.paper-title {
     font-size: 1.1em;
+    font-weight: 700;
+}
+
+.paper-authors,
+.paper-venue {
+    margin-top: 0.2em;
+}
+
+.paper-venue {
+    color: rgba(0,0,0,.54);
 }
 
 section#main-content .home-paper p {
-    margin-bottom: 0;
+    margin: 0.4em 0 0;
     font-size: 1em;
-}
-
-.home .paper-links {
-    font-size: 0.9em;
-}
-
-.home summary {
-    display: list-item;
-    color: rgba(0,0,0,.54);
-    cursor: pointer;
+    line-height: 1.6;
 }
 
 .home ul.home-posts {
@@ -108,5 +140,10 @@ section#main-content .home-paper p {
     .home-photo {
         width: 140px;
         height: 140px;
+    }
+
+    .home-paper {
+        flex-direction: column;
+        gap: 0.7em;
     }
 }

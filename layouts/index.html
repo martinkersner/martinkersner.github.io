@@ -30,15 +30,23 @@
     {{ end }}
     {{ range slice (dict "title" "Papers" "items" $papers) (dict "title" "Whitepapers" "items" $whitepapers) }}
       <h3>{{ .title }}</h3>
-      {{ range .items }}
+      {{ range $paper := .items }}
         <div class="home-paper">
-          <a href="{{ .arxiv }}" target="_blank" rel="noopener">{{ .title }}</a>
-          <span class="post_name">{{ .conference | default ((time .date).Format "2006") }} · {{ .authors | safeHTML }}</span>
-          <p>{{ .takeaway }}</p>
-          <div class="paper-links">
-            {{ with .github }}<a href="{{ . }}" target="_blank" rel="noopener">Code</a>{{ end }}
-            {{ with .project_page }}<a href="{{ . }}" target="_blank" rel="noopener">Project page</a>{{ end }}
-            <details><summary>Abstract</summary><p>{{ .abstract | safeHTML }}</p></details>
+          {{ with $paper.image }}<a class="paper-thumb" href="{{ $paper.arxiv }}" target="_blank" rel="noopener" tabindex="-1"><img src="{{ . | relURL }}" alt="" loading="lazy"></a>{{ end }}
+          <div>
+            <a class="paper-title" href="{{ $paper.arxiv }}" target="_blank" rel="noopener">{{ $paper.title }}</a>
+            <div class="paper-authors">{{ $paper.authors | safeHTML }}</div>
+            <div class="paper-venue">
+              <em>{{ $paper.conference | default ((time $paper.date).Format "2006") }}</em>
+              {{ if hasPrefix $paper.arxiv "/" }}
+                · <a href="{{ $paper.arxiv }}" target="_blank" rel="noopener">PDF</a>
+              {{ else }}
+                · <a href="{{ $paper.arxiv }}" target="_blank" rel="noopener">arXiv:{{ path.Base $paper.arxiv }}</a>
+              {{ end }}
+              {{ with $paper.github }}· <a href="{{ . }}" target="_blank" rel="noopener">Code</a>{{ end }}
+              {{ with $paper.project_page }}· <a href="{{ . }}" target="_blank" rel="noopener">Project page</a>{{ end }}
+            </div>
+            <p>{{ $paper.takeaway }}</p>
           </div>
         </div>
       {{ end }}
