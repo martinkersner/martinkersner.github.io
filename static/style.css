@@ -146,4 +146,15 @@ section#main-content .home-paper p {
         flex-direction: column;
         gap: 0.7em;
     }
+
+    .paper-thumb {
+        width: 100%;
+        height: auto;
+    }
+
+    .paper-thumb img {
+        display: block;
+        height: auto;
+        max-height: 260px;
+    }
 }
