@@ -69,6 +69,10 @@ section#main-content.home h3 {
     margin-bottom: 1.8em;
 }
 
+.home-patent {
+    margin-bottom: 1.2em;
+}
+
 .paper-thumb {
     flex: none;
     position: relative;

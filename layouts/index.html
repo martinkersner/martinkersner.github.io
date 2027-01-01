@@ -52,6 +52,15 @@
       {{ end }}
     {{ end }}
 
+    <h3>Patents</h3>
+    {{ range hugo.Data.patents }}
+      <div class="home-patent">
+        <a class="paper-title" href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>
+        <div class="paper-authors">{{ .inventors | safeHTML }}</div>
+        <div class="paper-venue"><em>Granted {{ .granted }}</em> · {{ .number }}</div>
+      </div>
+    {{ end }}
+
     <h2 id="blog">Blog</h2>
     <ul class="home-posts">
       {{ range (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
