@@ -5,7 +5,7 @@
       <div>
         <h1>{{ .Title }}</h1>
         <span class="post_date">{{ .Params.role }}</span>
-        {{ .Content }}
+        {{ .Content | replaceRE `<a href="http` `<a target="_blank" rel="noopener" href="http` | safeHTML }}
         <p class="home-links">
           {{ range .Params.links }}<a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a>{{ end }}
         </p>
@@ -17,7 +17,7 @@
       <h3>{{ .group }}</h3>
       <ul>
         {{ range .items }}
-          <li>{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}<strong>{{ .name }}</strong>{{ end }}: {{ .text | markdownify }}</li>
+          <li>{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}<strong>{{ .name }}</strong>{{ end }}: {{ .text | markdownify | replaceRE `<a href="http` `<a target="_blank" rel="noopener" href="http` | safeHTML }}</li>
         {{ end }}
       </ul>
     {{ end }}
