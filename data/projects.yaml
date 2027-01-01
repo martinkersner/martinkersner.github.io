@@ -27,12 +27,15 @@
     - name: gh-zen
       url: https://github.com/martinkersner/gh-zen
       text: Minimalistic terminal UI for GitHub, built for working alongside coding agents.
+    - name: gtop
+      url: https://github.com/martinkersner/gtop
+      text: htop-style CPU, GPU and memory viewer for NVIDIA Jetson boards.
+    - name: cl-ml
+      url: https://github.com/martinkersner/cl-ml
+      text: Machine learning library for Common Lisp, from decision trees and SVMs to neural networks.
+    - name: non-maximum-suppression-cpp
+      url: https://github.com/martinkersner/non-maximum-suppression-cpp
+      text: Non-maximum suppression for object detection, in C++.
     - name: py-img-seg-eval
       url: https://github.com/martinkersner/py-img-seg-eval
-      text: Evaluation metrics for image segmentation. 280+ stars.
-    - name: train-CRF-RNN
-      url: https://github.com/martinkersner/train-CRF-RNN
-      text: Training code for CRF-RNN semantic segmentation. 190+ stars.
-    - name: train-DeepLab
-      url: https://github.com/martinkersner/train-DeepLab
-      text: Training code for DeepLab semantic segmentation. 160+ stars.
+      text: Evaluation metrics for image segmentation, in Python.
