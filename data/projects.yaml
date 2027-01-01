@@ -29,7 +29,7 @@
   items:
     - name: orakl
       url: https://github.com/Bisonai/orakl
-      text: Oracle services and smart contracts behind Orakl Network, in Go and Solidity.
+      text: Oracle nodes, data feed API and smart contracts behind Orakl Network, in Go and Solidity.
     - name: gh-zen
       url: https://github.com/martinkersner/gh-zen
       text: Minimalistic terminal UI for GitHub, built for working alongside coding agents.
