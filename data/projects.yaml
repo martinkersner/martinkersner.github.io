@@ -1,0 +1,41 @@
+- group: Crypto infrastructure at Bisonai (2022–present)
+  items:
+    - name: DataMaxi+
+      url: https://datamaxiplus.com
+      text: "Real-time crypto market data across 16+ venues: Korea premium, funding rates, open interest, liquidations and listings, through dashboards, API and MCP."
+    - name: KaiaScan
+      url: https://kaiascan.io
+      text: Official block explorer for [Kaia](https://www.kaia.io).
+    - name: Orakl Network
+      url: https://orakl.network
+      text: Official [open-source](https://github.com/Bisonai/orakl) blockchain oracle for [Kaia](https://www.kaia.io). Independent operators publish FX, crypto and equity prices onchain.
+
+- group: Machine learning at Hyperconnect (2017–2021)
+  items:
+    - name: On-device inference
+      text: Built an inference engine for low-bit neural networks on mobile, and optimized 8-bit TensorFlow Lite models for real-time segmentation in Azar.
+    - name: Distributed training
+      text: Led multi-node training on more than 25M images, scaling up to 64 GPUs.
+    - name: Self-improving classification
+      text: Designed a fine-tuning and deployment cycle that raised recall of underrepresented classes by more than 50% while keeping precision high.
+    - name: Low Power Image Recognition Challenge 2018
+      url: https://hyperconnect.github.io/2018/06/26/lpirc-2018.html
+      text: 2nd place with the Hyperconnect team, at CVPR 2018.
+
+- group: Open source
+  items:
+    - name: gh-zen
+      url: https://github.com/martinkersner/gh-zen
+      text: Minimalistic terminal UI for GitHub, built for working alongside coding agents.
+    - name: gtop
+      url: https://github.com/martinkersner/gtop
+      text: htop-style CPU, GPU and memory viewer for NVIDIA Jetson boards.
+    - name: cl-ml
+      url: https://github.com/martinkersner/cl-ml
+      text: Machine learning library for Common Lisp, from decision trees and SVMs to neural networks.
+    - name: non-maximum-suppression-cpp
+      url: https://github.com/martinkersner/non-maximum-suppression-cpp
+      text: Non-maximum suppression for object detection, in C++.
+    - name: py-img-seg-eval
+      url: https://github.com/martinkersner/py-img-seg-eval
+      text: Evaluation metrics for image segmentation, in Python.
