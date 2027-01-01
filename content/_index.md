@@ -1,5 +1,6 @@
 ---
 title: "Martin Kersner"
+aliases: ["/about/", "/research/"]
 role: "Co-Founder & CTO at Bisonai"
 photo: "img/martin-kersner.jpg"
 summary: "Martin Kersner, Co-Founder & CTO at Bisonai. Blockchain oracles, crypto market data, algorithmic trading and on-device machine learning."
