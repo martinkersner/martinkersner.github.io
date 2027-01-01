@@ -1,14 +1,14 @@
 - group: Crypto infrastructure at Bisonai (2022–present)
   items:
-    - name: Orakl Network
-      url: https://orakl.network
-      text: Official [open-source](https://github.com/Bisonai/orakl) blockchain oracle for [Kaia](https://www.kaia.io). Independent operators publish FX, crypto and equity prices onchain.
     - name: DataMaxi+
       url: https://datamaxiplus.com
       text: "Real-time crypto market data across 16+ venues: Korea premium, funding rates, open interest, liquidations and listings, through dashboards, API and MCP."
     - name: KaiaScan
       url: https://kaiascan.io
       text: Official block explorer for [Kaia](https://www.kaia.io).
+    - name: Orakl Network
+      url: https://orakl.network
+      text: Official [open-source](https://github.com/Bisonai/orakl) blockchain oracle for [Kaia](https://www.kaia.io). Independent operators publish FX, crypto and equity prices onchain.
 
 - group: Machine learning at Hyperconnect (2017–2021)
   items:
