@@ -1,4 +1,4 @@
-{{ if not .IsHome }}
+{{ if not (or .IsHome .IsPage) }}
 <nav class="navbar navbar-custom navbar-fixed-top" role="navigation">
   <div class="container">
     <div class="navbar-header">

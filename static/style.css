@@ -16,7 +16,8 @@ mjx-container[display="true"] {
 }
 
 /* Single-page home */
-.home {
+.home,
+.post-page {
     max-width: 900px;
 }
 
@@ -161,4 +162,31 @@ section#main-content .home-paper p {
         height: auto;
         max-height: 260px;
     }
+}
+
+/* Blog post header */
+.post-author {
+    display: flex;
+    gap: 0.9em;
+    align-items: center;
+    width: fit-content;
+    margin-bottom: 2.2em;
+    line-height: 1.4;
+    color: rgba(0,0,0,.54);
+}
+
+.post-author img {
+    border-radius: 50%;
+}
+
+.post-author strong {
+    color: #000;
+}
+
+.post-author:hover strong {
+    color: #27b6d3;
+}
+
+section#main-content div#post span#date {
+    margin-bottom: 1.2em;
 }
