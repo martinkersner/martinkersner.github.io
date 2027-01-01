@@ -142,7 +142,18 @@ section#main-content .home-paper p {
         gap: 1.2em;
     }
 
+    .home-intro h1,
+    .home-intro .post_date,
+    .home-links {
+        text-align: center;
+    }
+
+    .home-links a {
+        margin: 0 0.6em;
+    }
+
     .home-photo {
+        align-self: center;
         width: 140px;
         height: 140px;
     }
