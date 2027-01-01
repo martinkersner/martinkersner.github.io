@@ -201,3 +201,40 @@ section#main-content .home-paper p {
 section#main-content div#post span#date {
     margin-bottom: 1.2em;
 }
+
+/* Linkable titles */
+a.title-link {
+    color: inherit;
+}
+
+a.title-link:hover,
+a.title-link:focus {
+    color: #27b6d3;
+}
+
+a.title-link::after {
+    content: " #";
+    color: #219ab3;
+    opacity: 0;
+    transition: opacity .2s;
+}
+
+a.title-link:hover::after,
+a.title-link:focus::after {
+    opacity: 1;
+}
+
+[id] {
+    scroll-margin-top: 20px;
+}
+
+@media (hover: none) {
+    a.title-link::after {
+        display: none;
+    }
+}
+
+/* Offset for the old fixed top bar, which posts no longer have */
+a.anchor {
+    top: 0;
+}
