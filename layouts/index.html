@@ -17,7 +17,7 @@
       <h3>{{ .group }}</h3>
       <ul>
         {{ range .items }}
-          <li>{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}<strong>{{ .name }}</strong>{{ end }}: {{ .text }}</li>
+          <li>{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}<strong>{{ .name }}</strong>{{ end }}: {{ .text }}{{ with .github }} <a href="{{ . }}" target="_blank" rel="noopener">Code</a>{{ end }}</li>
         {{ end }}
       </ul>
     {{ end }}

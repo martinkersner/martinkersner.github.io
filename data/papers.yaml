@@ -25,7 +25,7 @@
   date: 2023-06-02T00:00:00Z
   authors: Martin Kersner
   arxiv: /orakl.pdf
-  github:
+  github: https://github.com/Bisonai/orakl
   project_page:
   conference:
   image: img/research/orakl.png
