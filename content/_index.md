@@ -8,7 +8,7 @@ links:
     url: "mailto:martin@bisonai.com"
   - name: GitHub
     url: "https://github.com/martinkersner"
-  - name: X
+  - name: X / Twitter
     url: "https://x.com/martinkersner"
   - name: LinkedIn
     url: "https://www.linkedin.com/in/martinkersner"
