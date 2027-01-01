@@ -22,6 +22,8 @@ mjx-container[display="true"] {
 
 .home-intro {
     display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
     gap: 2.5em;
     align-items: flex-start;
 }
