@@ -46,7 +46,7 @@
               {{ with $paper.github }}· <a href="{{ . }}" target="_blank" rel="noopener">Code</a>{{ end }}
               {{ with $paper.project_page }}· <a href="{{ . }}" target="_blank" rel="noopener">Project page</a>{{ end }}
             </div>
-            <p>{{ $paper.takeaway }}</p>
+            <p>{{ $paper.takeaway | markdownify | replaceRE `<a href="http` `<a target="_blank" rel="noopener" href="http` | safeHTML }}</p>
           </div>
         </div>
       {{ end }}

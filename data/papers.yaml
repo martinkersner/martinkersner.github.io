@@ -29,7 +29,7 @@
   project_page:
   conference:
   image: img/research/orakl.png
-  takeaway: "A customizable oracle for EVM-compatible chains, designed to bring more competition to a market held by a few players. It launched on Klaytn (now Kaia) with verifiable randomness, request-response and data feeds."
+  takeaway: "A customizable oracle for EVM-compatible chains, designed to bring more competition to a market held by a few players. It launched on Klaytn (now [Kaia](https://www.kaia.io)) with verifiable randomness, request-response and data feeds."
   abstract: >
     The quantity of decentralized web3 applications is growing, accompanied by an increase in their complexity. Many
     of these applications now require trustworthy blockchain oracles to unlock their full potential. Oracles therefore
