@@ -44,8 +44,27 @@ mjx-container[display="true"] {
     border-radius: 50%;
 }
 
-.home-links a {
-    margin-right: 1.2em;
+.home-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 0.55em;
+    margin-top: 1.3em;
+}
+
+.home-links .sep {
+    color: #b0b7c0;
+}
+
+section#main-content.home,
+section#main-content.home p,
+section#main-content.home li {
+    line-height: 1.6;
+}
+
+section#main-content.home p,
+section#main-content.home li {
+    font-size: 1.03em;
 }
 
 .home h2 {
@@ -143,13 +162,12 @@ section#main-content .home-paper p {
     }
 
     .home-intro h1,
-    .home-intro .post_date,
-    .home-links {
+    .home-intro .post_date {
         text-align: center;
     }
 
-    .home-links a {
-        margin: 0 0.6em;
+    .home-links {
+        gap: 0 0.2em;
     }
 
     .home-photo {
@@ -237,4 +255,27 @@ a.title-link:focus::after {
 /* Offset for the old fixed top bar, which posts no longer have */
 a.anchor {
     top: 0;
+}
+
+/* Talks */
+.talk-meta {
+    color: rgba(0,0,0,.54);
+}
+
+.talk-meta::before {
+    content: "· ";
+}
+
+@media (max-width: 767px) {
+    .talk-title {
+        display: block;
+    }
+
+    .talk-meta::before {
+        content: none;
+    }
+}
+
+.home ul.home-posts:not(:last-child) {
+    padding-bottom: 0;
 }

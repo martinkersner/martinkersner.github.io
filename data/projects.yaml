@@ -1,12 +1,13 @@
 - group: Crypto infrastructure at Bisonai (2022–present)
   id: bisonai
+  intro: 'Bisonai joined the Kaia Governance Council in 2024 and was seed-funded by Krust Universe (Kakao).'
   items:
     - name: DataMaxi+
       url: https://datamaxiplus.com
       text: "Real-time crypto market data across 16+ venues: Korea premium, funding rates, open interest, liquidations and listings, through dashboards, API and MCP."
     - name: KaiaScan
       url: https://kaiascan.io
-      text: Official block explorer for [Kaia](https://www.kaia.io).
+      text: 'Official block explorer for [Kaia](https://www.kaia.io), one of Asia''s largest public blockchains.'
     - name: Orakl Network
       url: https://orakl.network
       text: Official [open-source](https://github.com/Bisonai/orakl) blockchain oracle for [Kaia](https://www.kaia.io). Independent operators publish FX, crypto and equity prices onchain.
@@ -33,15 +34,15 @@
     - name: gh-zen
       url: https://github.com/martinkersner/gh-zen
       text: Minimalistic terminal UI for GitHub, built for working alongside coding agents.
-    - name: gtop
-      url: https://github.com/martinkersner/gtop
-      text: htop-style CPU, GPU and memory viewer for NVIDIA Jetson boards.
-    - name: cl-ml
-      url: https://github.com/martinkersner/cl-ml
-      text: Machine learning library for Common Lisp, from decision trees and SVMs to neural networks.
-    - name: non-maximum-suppression-cpp
-      url: https://github.com/martinkersner/non-maximum-suppression-cpp
-      text: Non-maximum suppression for object detection, in C++.
     - name: py-img-seg-eval
       url: https://github.com/martinkersner/py-img-seg-eval
       text: Evaluation metrics for image segmentation, in Python.
+    - name: gtop
+      url: https://github.com/martinkersner/gtop
+      text: htop-style CPU, GPU and memory viewer for NVIDIA Jetson boards.
+    - name: non-maximum-suppression-cpp
+      url: https://github.com/martinkersner/non-maximum-suppression-cpp
+      text: Non-maximum suppression for object detection, in C++.
+    - name: cl-ml
+      url: https://github.com/martinkersner/cl-ml
+      text: Machine learning library for Common Lisp, from decision trees and SVMs to neural networks.
