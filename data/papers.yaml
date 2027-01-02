@@ -1,6 +1,6 @@
 - title: "DOULP: Deep Omnichain Unified Liquidity Protocol"
-  date: 2024-07-01T00:00:00Z
-  authors: Martin Kersner
+  date: 2023-07-01T00:00:00Z
+  authors: 'Martin Kersner (Bisonai)'
   arxiv: /doulp.pdf
   github:
   project_page:
@@ -23,7 +23,7 @@
 
 - title: Orakl Network
   date: 2023-06-02T00:00:00Z
-  authors: Martin Kersner
+  authors: 'Martin Kersner (Bisonai)'
   arxiv: /orakl.pdf
   github: https://github.com/Bisonai/orakl
   project_page:

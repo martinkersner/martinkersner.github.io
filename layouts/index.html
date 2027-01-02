@@ -7,7 +7,7 @@
         <span class="post_date">{{ .Params.role }}</span>
         {{ .Content | replaceRE `<a href="http` `<a target="_blank" rel="noopener" href="http` | safeHTML }}
         <p class="home-links">
-          {{ range .Params.links }}<a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a>{{ end }}
+          {{ range $i, $s := slice "Projects" "Research" "Talks" "Blog" "Contact" }}{{ if $i }}<span class="sep">/</span>{{ end }}<a href="#{{ . | urlize }}">{{ . }}</a>{{ end }}
         </p>
       </div>
     </div>
@@ -15,6 +15,7 @@
     <h2 id="projects"><a class="title-link" href="#projects">Projects</a></h2>
     {{ range hugo.Data.projects }}
       <h3 id="{{ .id }}"><a class="title-link" href="#{{ .id }}">{{ .group }}</a></h3>
+      {{ with .intro }}<p>{{ . | markdownify }}</p>{{ end }}
       <ul>
         {{ range .items }}
           <li>{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}<strong>{{ .name }}</strong>{{ end }}: {{ .text | markdownify | replaceRE `<a href="http` `<a target="_blank" rel="noopener" href="http` | safeHTML }}</li>
@@ -64,12 +65,39 @@
       </div>
     {{ end }}
 
+    <h2 id="talks"><a class="title-link" href="#talks">Talks</a></h2>
+    <ul class="home-posts">
+      {{ range sort hugo.Data.talks "date" "desc" }}
+        <li>
+          <span class="home-post-date">{{ (time .date).Format "Jan 2006" }}</span>
+          <span>
+            <span class="talk-title">{{ .title }}</span>
+            <span class="talk-meta">{{ with .venue }}{{ . }} · {{ end }}
+              {{- with .slides }}<a href="{{ . }}" target="_blank" rel="noopener">Slides</a>{{ end }}
+              {{- if and .slides .notebook }} · {{ end }}{{ with .notebook }}<a href="{{ . }}" target="_blank" rel="noopener">Notebook</a>{{ end }}
+              {{- if and (or .slides .notebook) .code }} · {{ end }}{{ with .code }}<a href="{{ . }}" target="_blank" rel="noopener">Code</a>{{ end }}
+              {{- with .paper }} · <a href="{{ . }}" target="_blank" rel="noopener">Paper</a>{{ end }}</span>
+          </span>
+        </li>
+      {{ end }}
+    </ul>
+
     <h2 id="blog"><a class="title-link" href="#blog">Blog</a></h2>
     <ul class="home-posts">
       {{ range (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
         <li>
           <span class="home-post-date">{{ .Date.Format "Jan 2006" }}</span>
           <a href="{{ .Params.external_url | default .RelPermalink }}"{{ if .Params.external_url }} target="_blank" rel="noopener"{{ end }}>{{ .Title }}</a>
+        </li>
+      {{ end }}
+    </ul>
+
+    <h2 id="contact"><a class="title-link" href="#contact">Contact</a></h2>
+    <ul class="home-posts">
+      {{ range .Params.links }}
+        <li>
+          <span class="home-post-date">{{ .name }}</span>
+          <a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .text }}</a>
         </li>
       {{ end }}
     </ul>
